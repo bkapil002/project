@@ -410,8 +410,8 @@ function BuilderInner() {
           <div className="card-head">
             <h2>Implied volatility smile</h2>
             <span className="muted small">
-              One solved IV per strike from the uploaded LTPs (risk-free rate{' '}
-              {((Number(ratePercent) || 0) / 100).toFixed(3)})
+              One solved IV per strike from the uploaded LTPs (server risk-free
+              rate)
             </span>
           </div>
           <SmileChart smile={smile} />
