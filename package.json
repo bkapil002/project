@@ -1,0 +1,34 @@
+{
+  "name": "optionlens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OptionLens - an options strategy analyser (NIFTY/BANKNIFTY style index options)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build:engine && npm run prisma:generate -w @optionlens/api && npm run build -w @optionlens/api && npm run build -w @optionlens/web",
+    "build:engine": "npm run build -w @optionlens/engine",
+    "test": "npm run test -w @optionlens/engine",
+    "prisma:generate": "npm run prisma:generate -w @optionlens/api",
+    "dev:api": "npm run build:engine && npm run start:dev -w @optionlens/api",
+    "dev:web": "npm run dev -w @optionlens/web",
+    "lint": "eslint \"apps/**/*.{ts,tsx}\" \"packages/**/*.ts\"",
+    "format": "prettier --write \"{apps,packages}/**/*.{ts,tsx,css}\" \"*.{md,json,yml}\"",
+    "format:check": "prettier --check \"{apps,packages}/**/*.{ts,tsx,css}\" \"*.{md,json,yml}\"",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down -v"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
