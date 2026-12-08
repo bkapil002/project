@@ -127,11 +127,15 @@ export class StrategiesService {
     userId: string,
     id: string,
   ): Promise<{ name: string; result: StrategyResult }> {
-    const strategy = (await this.get(userId, id)) as {
-      name: string;
-      result: StrategyResult;
-    };
-    return { name: strategy.name, result: strategy.result };
+    const strategy = await this.prisma.strategy.findFirst({
+      where: { id, userId },
+      include: { legs: true },
+    });
+    if (!strategy) throw new NotFoundException('Strategy not found');
+
+    // Recompute from the stored legs instead of trusting a cached snapshot:
+    // the explainer must only ever see numbers produced by the engine now.
+    return { name: strategy.name, result: this.run(this.toInput(strategy)) };
   }
 
   async remove(userId: string, id: string): Promise<{ deleted: boolean }> {

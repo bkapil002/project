@@ -336,7 +336,9 @@ The engine suite covers the assignment’s required cases plus edge cases:
 
 ## Deployment
 
-The app is Docker-first, but the free hosts usually want separate services:
+The app is Docker-first, but the free hosts usually want separate services. A
+step-by-step version with the Render/Vercel settings and the recording outline is
+in [`DEPLOYMENT.md`](./DEPLOYMENT.md). In short:
 
 1. **PostgreSQL** — Neon or Supabase. Copy the connection string.
 2. **MongoDB** — MongoDB Atlas. Create a database user and allow the API host.
@@ -367,6 +369,7 @@ Mongo together.
 ├─ docker-compose.yml
 ├─ sample-option-chain.csv  Copy of the demo chain (also in apps/web/public)
 ├─ README.md
+├─ DEPLOYMENT.md            Hosted setup and 5–7 minute video outline
 ├─ REVIEW.md                Part B
 ├─ ANSWERS.md               Part C
 └─ AI_USAGE.md
