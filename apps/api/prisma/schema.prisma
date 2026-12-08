@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  createdAt    DateTime   @default(now())
+  strategies   Strategy[]
+}
+
+model Strategy {
+  id           String   @id @default(cuid())
+  name         String
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // ID of the Mongo chain snapshot this strategy was built from, if any.
+  chainId      String?
+  spot         Float
+  lotSize      Int
+  expiry       DateTime
+  snapshotTime DateTime
+  rate         Float    @default(0.065)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  legs         Leg[]
+
+  @@index([userId])
+}
+
+model Leg {
+  id         String   @id @default(cuid())
+  strategyId String
+  strategy   Strategy @relation(fields: [strategyId], references: [id], onDelete: Cascade)
+  side       String
+  type       String
+  strike     Float
+  lots       Int
+  ltp        Float
+
+  @@index([strategyId])
+}
