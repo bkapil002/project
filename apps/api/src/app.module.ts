@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/auth.guard';
 import { ChainsModule } from './chains/chains.module';
+import { RateLimitGuard } from './common/rate-limit/rate-limit.guard';
 import { EngineModule } from './engine/engine.module';
 import { ExplainModule } from './explain/explain.module';
 import { HealthController } from './health/health.controller';
@@ -36,6 +37,12 @@ import { StrategiesModule } from './strategies/strategies.module';
   ],
   controllers: [HealthController],
   providers: [
+    // Rate limiting runs before authentication so login/signup are protected
+    // even though they do not require a token.
+    {
+      provide: APP_GUARD,
+      useClass: RateLimitGuard,
+    },
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,

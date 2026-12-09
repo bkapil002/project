@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import Footer from '@/components/Footer';
 import TopBar from '@/components/TopBar';
 import './globals.css';
 
@@ -43,13 +44,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         <TopBar />
-        <main>{children}</main>
-        <footer>
-          <div className="container">
-            OptionLens – a demonstration tool for index options. Not investment
-            advice.
-          </div>
-        </footer>
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

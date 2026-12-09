@@ -12,8 +12,6 @@ the brief to the code and lists the external steps (repo, deploy, recording).
 ## Demo
 
 - **Live app:** <https://optionlens-peach.vercel.app>
-- **Live API:** <https://optionlens-api-gxup.onrender.com/api> (health:
-  <https://optionlens-api-gxup.onrender.com/api/health>)
 - **Demo login:** `demo@optionlens.app` / `demo1234`
 - **Sample chain:** [`sample-option-chain.csv`](./sample-option-chain.csv)
   (spot `24000`, lot size `75`, snapshot `2026-12-01T09:20:15+05:30`,
@@ -48,6 +46,10 @@ docker compose up --build
   giving advice.
 - Nice-to-have implemented: an **IV smile chart** for the uploaded chain
   (one solved IV per strike for calls and puts).
+- Abuse protection: a dependency-free, in-memory **rate limiter** runs before
+  the JWT guard. Login/signup are capped at 8–10 requests per minute per IP,
+  explanations at 6, uploads at 12, and every route has a 120/min default. The
+  API also sets `trust proxy` so the client IP is read correctly behind Render.
 
 ## Architecture
 
@@ -109,17 +111,24 @@ npm run dev:web               # http://localhost:3000
 
 See [`.env.example`](./.env.example). Important ones:
 
-| Variable              | Meaning                         | Default                    |
-| --------------------- | ------------------------------- | -------------------------- |
-| `DATABASE_URL`        | PostgreSQL connection string    | compose service `postgres` |
-| `MONGODB_URI`         | MongoDB connection string       | compose service `mongo`    |
-| `JWT_SECRET`          | JWT signing secret              | dev value — change it      |
-| `RISK_FREE_RATE`      | Continuously compounded rate    | `0.065`                    |
-| `SEED_DEMO`           | Create the demo user on boot    | `true`                     |
-| `EXPLAIN_PROVIDER`    | `mock` or `openai`              | `mock`                     |
-| `OPENAI_API_KEY`      | Required only for `openai`      | empty                      |
-| `NEXT_PUBLIC_API_URL` | Browser-facing API origin       | `http://localhost:4000`    |
-| `CORS_ORIGIN`         | Comma-separated allowed origins | `http://localhost:3000`    |
+| Variable               | Meaning                         | Default                    |
+| ---------------------- | ------------------------------- | -------------------------- |
+| `DATABASE_URL`         | PostgreSQL connection string    | compose service `postgres` |
+| `MONGODB_URI`          | MongoDB connection string       | compose service `mongo`    |
+| `JWT_SECRET`           | JWT signing secret              | dev value — change it      |
+| `RISK_FREE_RATE`       | Continuously compounded rate    | `0.065`                    |
+| `SEED_DEMO`            | Create the demo user on boot    | `true`                     |
+| `EXPLAIN_PROVIDER`     | `mock` or `openai`              | `mock`                     |
+| `OPENAI_API_KEY`       | Required only for `openai`      | empty                      |
+| `NEXT_PUBLIC_API_URL`  | Browser-facing API origin       | `http://localhost:4000`    |
+| `CORS_ORIGIN`          | Comma-separated allowed origins | `http://localhost:3000`    |
+| `RATE_LIMIT_MAX`       | Default requests per IP/route   | `120`                      |
+| `RATE_LIMIT_WINDOW_MS` | Default window in milliseconds  | `60000`                    |
+
+The limiter is intentionally per-process and dependency-free: it is correct for
+the single-instance demo deployment, while a multi-instance production setup
+would move the same policy to Redis or the API gateway. The health probe is
+exempt so platform checks are never throttled.
 
 ## API
 

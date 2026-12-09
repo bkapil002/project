@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
+import AuthShell from '@/components/AuthShell';
 import { apiFetch, setSession } from '@/lib/api';
 import type { AuthResponse } from '@/lib/types';
 
@@ -10,6 +11,7 @@ export default function SignupPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -32,47 +34,72 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="container" style={{ maxWidth: 460 }}>
-      <div className="card" style={{ marginTop: '2rem' }}>
-        <h1 style={{ fontSize: '1.7rem' }}>Create an account</h1>
-        <p className="muted">
-          Passwords are hashed with bcrypt and sessions use JWTs.
-        </p>
-        <form onSubmit={submit} className="form-grid">
-          <div className="field" style={{ gridColumn: '1 / -1' }}>
-            <label htmlFor="email">Email</label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-              autoComplete="email"
-            />
-          </div>
-          <div className="field" style={{ gridColumn: '1 / -1' }}>
-            <label htmlFor="password">Password (min 8 characters)</label>
+    <AuthShell
+      eyebrow="Get started"
+      title="Create an account"
+      subtitle="Passwords are hashed with bcrypt and sessions use signed JWTs."
+      footer={
+        <>
+          Already registered? <Link href="/login">Log in</Link>.
+        </>
+      }
+    >
+      <form onSubmit={submit} className="form-grid">
+        <div className="field auth-field">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@example.com"
+            required
+            autoComplete="email"
+            spellCheck={false}
+          />
+        </div>
+        <div className="field auth-field">
+          <label htmlFor="password">Password</label>
+          <div className="input-wrap">
             <input
               id="password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
+              placeholder="At least 8 characters"
               required
               minLength={8}
               autoComplete="new-password"
             />
-          </div>
-          <div style={{ gridColumn: '1 / -1' }}>
-            <button className="btn btn-primary" type="submit" disabled={busy}>
-              {busy ? 'Creating…' : 'Create account'}
+            <button
+              type="button"
+              className="input-toggle"
+              onClick={() => setShowPassword((value) => !value)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-pressed={showPassword}
+            >
+              {showPassword ? 'Hide' : 'Show'}
             </button>
           </div>
-        </form>
-        {error && <div className="alert alert-error">{error}</div>}
-        <p className="muted small" style={{ marginTop: '1rem' }}>
-          Already registered? <Link href="/login">Log in</Link>
-        </p>
-      </div>
-    </div>
+          <span className="field-hint">
+            Minimum 8 characters. Stored only as a bcrypt hash.
+          </span>
+        </div>
+        <div className="auth-actions">
+          <button
+            className="btn btn-primary btn-block"
+            type="submit"
+            disabled={busy}
+          >
+            {busy ? 'Creating account…' : 'Create account'}
+          </button>
+        </div>
+        {error && (
+          <div className="alert alert-error" role="alert">
+            {error}
+          </div>
+        )}
+      </form>
+    </AuthShell>
   );
 }

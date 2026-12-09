@@ -95,6 +95,13 @@ Legend: ✅ done and verified · ⬜ external step, needs your accounts.
 - ✅ Backend: NestJS with modules, DTO validation (`class-validator`), a global
   auth guard and a global exception filter —
   `apps/api/src/main.ts`, `apps/api/src/common/filters/`.
+- ✅ Abuse protection: dependency-free in-memory rate limiter, per route + client
+  IP, running before the JWT guard. Stricter caps on login/signup (8–10/min),
+  explain (6/min) and uploads (12/min), with `trust proxy` for Render —
+  `apps/api/src/common/rate-limit/`.
+- ✅ UI/UX: responsive header with active navigation and a mobile menu, a
+  multi-column footer, a redesigned landing page, and two-column auth pages that
+  never pre-fill credentials — `apps/web/components/`, `apps/web/app/`.
 - ✅ Engine is a pure TypeScript module with no DB or HTTP code —
   `packages/engine/`.
 - ✅ PostgreSQL (Prisma) for users, saved strategies and legs, with a committed

@@ -3,13 +3,15 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useEffect, useState } from 'react';
+import AuthShell from '@/components/AuthShell';
 import { apiFetch, getToken, setSession } from '@/lib/api';
 import type { AuthResponse } from '@/lib/types';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('demo@optionlens.app');
-  const [password, setPassword] = useState('demo1234');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -36,46 +38,69 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="container" style={{ maxWidth: 460 }}>
-      <div className="card" style={{ marginTop: '2rem' }}>
-        <h1 style={{ fontSize: '1.7rem' }}>Log in</h1>
-        <p className="muted">Use the demo account or your own credentials.</p>
-        <form onSubmit={submit} className="form-grid">
-          <div className="field" style={{ gridColumn: '1 / -1' }}>
-            <label htmlFor="email">Email</label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-              autoComplete="email"
-            />
-          </div>
-          <div className="field" style={{ gridColumn: '1 / -1' }}>
-            <label htmlFor="password">Password</label>
+    <AuthShell
+      eyebrow="Welcome back"
+      title="Log in"
+      subtitle="Pick up where you left off — your saved strategies are waiting."
+      footer={
+        <>
+          New here? <Link href="/signup">Create an account</Link>.
+        </>
+      }
+    >
+      <form onSubmit={submit} className="form-grid">
+        <div className="field auth-field">
+          <label htmlFor="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@example.com"
+            required
+            autoComplete="email"
+            spellCheck={false}
+          />
+        </div>
+        <div className="field auth-field">
+          <label htmlFor="password">Password</label>
+          <div className="input-wrap">
             <input
               id="password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
+              placeholder="Your password"
               required
               minLength={8}
               autoComplete="current-password"
             />
-          </div>
-          <div style={{ gridColumn: '1 / -1' }}>
-            <button className="btn btn-primary" type="submit" disabled={busy}>
-              {busy ? 'Logging in…' : 'Log in'}
+            <button
+              type="button"
+              className="input-toggle"
+              onClick={() => setShowPassword((value) => !value)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-pressed={showPassword}
+            >
+              {showPassword ? 'Hide' : 'Show'}
             </button>
           </div>
-        </form>
-        {error && <div className="alert alert-error">{error}</div>}
-        <p className="muted small" style={{ marginTop: '1rem' }}>
-          No account? <Link href="/signup">Sign up</Link>. Demo:
-          <code> demo@optionlens.app / demo1234</code>
-        </p>
-      </div>
-    </div>
+        </div>
+        <div className="auth-actions">
+          <button
+            className="btn btn-primary btn-block"
+            type="submit"
+            disabled={busy}
+          >
+            {busy ? 'Logging in…' : 'Log in'}
+          </button>
+        </div>
+        {error && (
+          <div className="alert alert-error" role="alert">
+            {error}
+          </div>
+        )}
+      </form>
+    </AuthShell>
   );
 }

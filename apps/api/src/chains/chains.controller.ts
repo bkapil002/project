@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
+import { RateLimit } from '../common/rate-limit/rate-limit.decorator';
 import { AuthUser } from '../common/interfaces/auth-user.interface';
 import { ChainsService } from './chains.service';
 import { UploadChainDto } from './dto/upload-chain.dto';
@@ -18,6 +19,7 @@ import { UploadChainDto } from './dto/upload-chain.dto';
 export class ChainsController {
   constructor(private readonly chains: ChainsService) {}
 
+  @RateLimit({ limit: 12, windowMs: 60_000 })
   @Post()
   @UseInterceptors(
     FileInterceptor('file', { limits: { fileSize: 2 * 1024 * 1024 } }),
