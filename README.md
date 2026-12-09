@@ -11,7 +11,9 @@ the brief to the code and lists the external steps (repo, deploy, recording).
 
 ## Demo
 
-- **Live app:** _add your Vercel URL here after deploying (see “Deployment”)_
+- **Live app:** <https://optionlens-peach.vercel.app>
+- **Live API:** <https://optionlens-api-gxup.onrender.com/api> (health:
+  <https://optionlens-api-gxup.onrender.com/api/health>)
 - **Demo login:** `demo@optionlens.app` / `demo1234`
 - **Sample chain:** [`sample-option-chain.csv`](./sample-option-chain.csv)
   (spot `24000`, lot size `75`, snapshot `2026-12-01T09:20:15+05:30`,

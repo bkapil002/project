@@ -7,21 +7,22 @@ Legend: ✅ done and verified · ⬜ external step, needs your accounts.
 
 ## 0. Before you send the email (external)
 
-- ⬜ Push the repository to GitHub (public, or private and shared with the
-  reviewer). No remote is configured yet — see `DEPLOYMENT.md` §0.
-- ⬜ Deploy per `DEPLOYMENT.md`: Neon/Supabase Postgres, MongoDB Atlas, Render API
-  (Docker), Vercel web.
-- ⬜ Confirm the demo login and the sample CSV work on the **live** URL.
-- ⬜ Replace the live-URL placeholder in `README.md` (line under “Demo”).
+- ✅ Push the repository to GitHub (public, or private and shared with the
+  reviewer) — `https://github.com/bkapil002/project`.
+- ✅ Deploy per `DEPLOYMENT.md`: Neon/Supabase Postgres, MongoDB Atlas, Render API
+  (Docker), Vercel web — live at <https://optionlens-peach.vercel.app>.
+- ✅ Confirm the demo login and the sample CSV work on the **live** URL.
+- ✅ Replace the live-URL placeholder in `README.md` (line under “Demo”).
 - ⬜ Record the 5–7 minute English walkthrough (`DEPLOYMENT.md` §7).
 - ⬜ Send one email to HR with: repo URL, live app URL, demo login, sample CSV,
   recording link.
 
 ## 1. What to submit (PDF p.1)
 
-- ⬜ GitHub repository link.
-- ⬜ Live deployment link with a demo login and a sample option chain CSV.
-  In-repo: demo login `demo@optionlens.app` / `demo1234`,
+- ✅ GitHub repository link — <https://github.com/bkapil002/project>.
+- ✅ Live deployment link with a demo login and a sample option chain CSV —
+  <https://optionlens-peach.vercel.app>. In-repo: demo login
+  `demo@optionlens.app` / `demo1234`,
   [`sample-option-chain.csv`](./sample-option-chain.csv).
 - ✅ `README.md` — setup, architecture, known limitations, and a
   “How the engine works” section that calculates one bull call spread by
