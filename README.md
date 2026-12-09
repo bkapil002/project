@@ -92,6 +92,9 @@ docker compose up --build
   results skeleton. The real results route also ships
   `app/app/results/[id]/loading.tsx`, which renders the same skeleton while a
   saved strategy loads.
+- **Shared chrome:** the landing page and every authenticated page use the same
+  `TopBar`/`Navbar` logo mark, `Footer` and `/icon.svg` favicon, so navigation
+  never changes look between routes.
 - **Design tokens:** Tailwind v3 is configured in
   [`apps/web/tailwind.config.ts`](./apps/web/tailwind.config.ts) with the
   OptionLens palette, glass shadow, Inter/JetBrains Mono families and the float /
