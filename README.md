@@ -6,6 +6,8 @@ see its exact payoff, maximum profit/loss, breakevens, implied volatilities and
 Greeks — at expiry and “today”.
 
 Built for the Full Stack Developer – Round 1 assignment.
+[`SUBMISSION_CHECKLIST.md`](./SUBMISSION_CHECKLIST.md) maps every requirement in
+the brief to the code and lists the external steps (repo, deploy, recording).
 
 ## Demo
 
@@ -370,6 +372,7 @@ Mongo together.
 ├─ sample-option-chain.csv  Copy of the demo chain (also in apps/web/public)
 ├─ README.md
 ├─ DEPLOYMENT.md            Hosted setup and 5–7 minute video outline
+├─ SUBMISSION_CHECKLIST.md  PDF requirements → where each is satisfied
 ├─ REVIEW.md                Part B
 ├─ ANSWERS.md               Part C
 └─ AI_USAGE.md

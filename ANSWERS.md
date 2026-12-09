@@ -90,37 +90,27 @@ short straddle has `maxLoss: "Unlimited"`, and the output must say unlimited ris
 
 ## 4. The volatility smile/skew and why one IV per strike is wrong
 
-Black–Scholes assumes a single constant volatility for every strike. In real
-index options, the IV that reproduces each market price **varies with strike**.
-Plotted across strikes this is the **volatility smile**; for equity indices it is
-usually a downward **skew**: out-of-the-money puts trade at higher IV than ATM
-calls, because investors pay up for crash protection and because leverage and
-supply/demand differ by strike. Far wings can turn up again, giving the smile its
-name.
+Black–Scholes assumes one constant volatility for every strike. In real index
+options the IV that reproduces each market price **varies by strike**. Plotted
+across strikes this is the **volatility smile**; equity indices usually show a
+downward **skew**, with out-of-the-money puts at higher IV than ATM calls because
+investors pay for crash protection. Far wings can turn up again.
 
-Using one IV for every strike therefore misprices everything away from the money.
-Deep OTM options are systematically underpriced or overpriced, and the Greeks are
-wrong too: delta and gamma on the wings of an iron condor — exactly where the
-risk sits — depend heavily on the wing IV. Vega is also wrong, because the
-position's sensitivity to a parallel vol move is not the sensitivity to a skew
-move.
+Using one IV for all strikes misprices everything away from the money and makes
+the Greeks wrong. Delta and gamma on an iron condor's wings — where the risk
+sits — depend heavily on wing IV, and a single vega cannot represent sensitivity
+to a skew move.
 
-OptionLens already solves a **separate IV per leg** from its LTP, so an existing
-condor uses four different IVs. That is a good first step, but the “today” curve
-still re-prices each leg holding its IV fixed as spot moves; a real surface would
-update the smile. Next I would build an IV surface over strike × expiry,
-interpolate it (cubic or SVI/SABR) with no-arbitrage checks, re-price scenario
-spots using the surface (sticky-strike or sticky-delta), show the smile chart,
-and fall back to a fitted value only when a strike has no quote.
+OptionLens already solves a separate IV per leg, so a saved condor uses four
+IVs. But the “today” curve holds each IV fixed as spot moves. Next I would fit an
+IV surface over strike × expiry (cubic or SVI/SABR) with no-arbitrage checks,
+re-price scenario spots from the surface (sticky-strike or sticky-delta), and
+fall back to a fitted value only when a strike has no quote.
 
-**Sources read:**
-
-- Wikipedia, “Volatility smile” — definition, skew and term structure:
-  <https://en.wikipedia.org/wiki/Volatility_smile>
-- Investopedia, “Volatility Smile” — why smiles/skews appear and how they are used:
-  <https://www.investopedia.com/terms/v/volatilitysmile.asp>
-- Hull, _Options, Futures and Other Derivatives_, the smile/skew chapter (textbook
-  reference for the strike-dependent IV argument).
+**Sources:** Wikipedia, “Volatility smile”
+(<https://en.wikipedia.org/wiki/Volatility_smile>); Investopedia, “Volatility
+Smile” (<https://www.investopedia.com/terms/v/volatilitysmile.asp>); Hull,
+_Options, Futures and Other Derivatives_, smile/skew chapter.
 
 ## 5. Explaining the risk of selling naked straddles to a friend
 

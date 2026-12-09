@@ -10,9 +10,26 @@ import PayoffChart from './PayoffChart';
 export default function ResultView({ result }: { result: StrategyResult }) {
   const premiumLabel =
     result.netPremium >= 0 ? 'Net premium paid' : 'Net premium received';
+  const hasUnlimitedLoss = result.maxLoss === 'Unlimited';
 
   return (
     <>
+      {hasUnlimitedLoss && (
+        <div className="alert alert-error" role="alert">
+          <strong>Unlimited-loss risk.</strong> This expiry payoff has no
+          theoretical maximum loss. Review the sold option legs before relying
+          on this analysis.
+        </div>
+      )}
+
+      {result.hasMissingGreeks && (
+        <div className="alert alert-warn" role="status">
+          <strong>Partial Greek calculation.</strong> At least one leg has no
+          valid implied volatility, so the net Greeks and today P&amp;L curve
+          exclude that leg. See the leg warning below.
+        </div>
+      )}
+
       <div className="stat-grid">
         <div className="stat">
           <span className="stat-label">{premiumLabel}</span>
