@@ -82,6 +82,25 @@ docker compose up --build
 - **MongoDB** stores the uploaded chain documents and a result snapshot each time
   a strategy is saved or recomputed.
 
+## UI notes
+
+- **Landing page (`/`):** dark glass marketing page with the iron-condor payoff
+  sample, feature cards, a three-step panel and a demo CTA. The indigo-to-cyan
+  gradient is reserved for the logo and the loading progress bar.
+- **Loading states:** `/loading/engine` previews the engine calculation card
+  (progress bar, five step states, cancel link). `/loading/results` previews the
+  results skeleton. The real results route also ships
+  `app/app/results/[id]/loading.tsx`, which renders the same skeleton while a
+  saved strategy loads.
+- **Design tokens:** Tailwind v3 is configured in
+  [`apps/web/tailwind.config.ts`](./apps/web/tailwind.config.ts) with the
+  OptionLens palette, glass shadow, Inter/JetBrains Mono families and the float /
+  shimmer / spinner animations. Inter is the text face; every numeric value in
+  the new screens uses JetBrains Mono.
+- **Accessibility:** real links and buttons, visible focus rings, 4.5:1 text
+  contrast, descriptive SVG labels, and `prefers-reduced-motion` disables the
+  floating chip, spinner and skeleton shimmer.
+
 ## Running locally (without Docker)
 
 Prerequisites: Node 20+, a local PostgreSQL and MongoDB (or run just the
@@ -326,7 +345,12 @@ The engine suite covers the assignment’s required cases plus edge cases:
   the mock explanation with a warning.
 - **Exact maths, sampled drawing:** breakevens and extremes are analytic; the
   chart is a presentation layer.
-- **Plain CSS:** no UI framework, to keep the dependency surface small.
+- **Tailwind + CSS:** the marketing and loading screens use Tailwind v3 with
+  shared tokens in `tailwind.config.ts`; the existing authenticated pages keep
+  their original CSS so the two visual systems can coexist without a rewrite.
+- **Reusable UI:** `Navbar`, `Hero`, `PayoffChartCard`, `FeatureCard`,
+  `LoadingCard` and `ResultsSkeleton` are standalone components with no page
+  data baked into their layout.
 
 ## Known limitations / honest scope cuts
 
@@ -343,8 +367,8 @@ The engine suite covers the assignment’s required cases plus edge cases:
   ledger.
 - **One nice-to-have only:** the IV smile chart. The IV/days slider and
   probability-of-profit were deliberately not built.
-- **Deployment link and screen recording** must be added by the candidate after
-  deploying; the repository does not contain a hosted URL or video.
+- **Screen recording and final submission email** are the remaining external
+  steps; the hosted app and demo login are listed at the top of this file.
 - **Rounding:** display-level only, as described above.
 
 ## Deployment

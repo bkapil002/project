@@ -1,233 +1,190 @@
 import Link from 'next/link';
+import BackgroundOrbs from '@/components/marketing/BackgroundOrbs';
+import Footer from '@/components/Footer';
+import FeatureCard from '@/components/marketing/FeatureCard';
+import Hero from '@/components/marketing/Hero';
+import Navbar from '@/components/marketing/Navbar';
+import {
+  ArrowRightIcon,
+  ChartIcon,
+  ChatIcon,
+  SigmaIcon,
+} from '@/components/marketing/icons';
 
-const stats = [
-  { value: '1–4', label: 'legs per strategy' },
-  { value: 'Exact', label: 'payoff & breakevens' },
-  { value: 'Per leg', label: 'implied volatility' },
-  { value: '0', label: 'figures invented by the model' },
-];
-
-const features = [
-  {
-    index: '01',
-    title: 'Upload a chain',
-    body: 'Bring a CSV with symbol, expiry, strike, type, ltp, bid, ask and oi. Every bad row is rejected with its line number — bid above ask, negative prices and duplicate strikes never reach the database.',
-  },
-  {
-    index: '02',
-    title: 'Build a strategy',
-    body: 'Add one to four BUY/SELL legs, or start from a preset: long straddle, bull call spread or iron condor. Premiums come straight from the uploaded chain and stay editable.',
-  },
-  {
-    index: '03',
-    title: 'Read the risk',
-    body: 'Exact breakevens, max profit and max loss (with “Unlimited” when it is truly unbounded), net premium, and per-leg Greeks signed for sold positions and scaled by lots.',
-  },
-  {
-    index: '04',
-    title: 'Explain it',
-    body: 'One click sends the saved numbers to a provider that explains the bet, the worst case and how time and volatility bite. A deterministic mock runs without an API key.',
-  },
-];
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-optionlens-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-optionlens-bg';
 
 const steps = [
   {
-    title: 'Snapshot in',
-    body: 'Upload the sample chain with spot 24,000, lot size 75 and an IST snapshot time.',
+    title: 'Upload a chain',
+    body: 'Drop in a CSV snapshot with spot, lot size and expiry. Bad rows are rejected with their line number.',
   },
   {
-    title: 'Solve the legs',
-    body: 'Each leg’s IV is solved from its LTP with Newton–Raphson and a bisection fallback.',
+    title: 'Build the strategy',
+    body: 'Add up to four legs, or start from a preset. Premiums come from the chain and stay editable.',
   },
   {
-    title: 'Draw the payoff',
-    body: 'Corners are evaluated exactly at every strike, so breakevens and extremes are not read off a sampled chart.',
-  },
-  {
-    title: 'Explain the trade',
-    body: 'The explainer only sees the stored result, never numbers typed into the browser.',
+    title: 'Read the result',
+    body: 'See exact payoff, max profit and loss, breakevens, per-leg Greeks and a plain-English explanation.',
   },
 ];
 
 export default function LandingPage() {
   return (
-    <div className="landing">
-      <section className="container hero hero-grid">
-        <div className="hero-copy">
-          <span className="eyebrow">Index options · NIFTY / BANKNIFTY</span>
-          <h1 className="gradient-text">
-            See the payoff before you place the trade.
-          </h1>
-          <p className="lead">
-            OptionLens turns an option-chain snapshot into a multi-leg strategy,
-            prices every leg with Black–Scholes, and shows exact payoff, maximum
-            profit and loss, breakevens and Greeks — at expiry and today.
-          </p>
-          <div className="actions">
-            <Link href="/login" className="btn btn-primary">
-              Open the demo
-            </Link>
-            <Link href="/signup" className="btn btn-ghost">
-              Create an account
-            </Link>
-            <a
-              href="/sample-option-chain.csv"
-              className="btn btn-ghost"
-              download
-            >
-              Download sample CSV
-            </a>
-          </div>
-          <p className="hero-note muted small">
-            Demo login: <code>demo@optionlens.app</code> / <code>demo1234</code>
-          </p>
-        </div>
+    <div className="marketing relative isolate min-h-screen overflow-hidden bg-optionlens-bg font-sans text-optionlens-text">
+      <BackgroundOrbs />
 
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-panel">
-            <div className="hero-panel-head">
-              <span>Bull call spread</span>
-              <span className="badge badge-buy">+₹8,335 max</span>
+      <div className="relative">
+        <Navbar />
+
+        <Hero />
+
+        <section
+          id="features"
+          className="relative scroll-mt-24 pt-20 sm:pt-28"
+          aria-labelledby="features-heading"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+            <div className="max-w-[620px]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-optionlens-cyan">
+                Inside the lens
+              </p>
+              <h2
+                id="features-heading"
+                className="mt-3 text-[2rem] font-bold tracking-[-0.035em] sm:text-[2.5rem]"
+              >
+                The numbers, not the narrative.
+              </h2>
+              <p className="mt-4 text-[1.02rem] leading-7 text-optionlens-muted">
+                Every output is tied to the chain you uploaded and the legs you
+                built. No sampled chart, no invented figures.
+              </p>
             </div>
-            <svg
-              viewBox="0 0 320 170"
-              className="hero-chart"
-              role="presentation"
-            >
-              <defs>
-                <linearGradient id="payoffFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#5b8cff" stopOpacity="0.38" />
-                  <stop offset="100%" stopColor="#5b8cff" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <line
-                x1="0"
-                y1="120"
-                x2="320"
-                y2="120"
-                stroke="#24304d"
-                strokeWidth="1"
-              />
-              <line
-                x1="120"
-                y1="8"
-                x2="120"
-                y2="162"
-                stroke="#24304d"
-                strokeWidth="1"
-                strokeDasharray="4 4"
-              />
-              <line
-                x1="200"
-                y1="8"
-                x2="200"
-                y2="162"
-                stroke="#24304d"
-                strokeWidth="1"
-                strokeDasharray="4 4"
-              />
-              <polygon
-                points="0,150 120,150 200,60 320,60 320,170 0,170"
-                fill="url(#payoffFill)"
-              />
-              <polyline
-                points="0,150 120,150 200,60 320,60"
-                fill="none"
-                stroke="#5b8cff"
-                strokeWidth="3"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-              />
-              <circle cx="120" cy="150" r="4.5" fill="#2fd18b" />
-              <circle cx="200" cy="60" r="4.5" fill="#2fd18b" />
-            </svg>
-            <div className="hero-panel-foot">
-              <span>
-                <span className="dot dot-green" />
-                Breakeven 24,089
-              </span>
-              <span>
-                <span className="dot dot-blue" />
-                Expiry P&amp;L
-              </span>
+
+            <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
+              <FeatureCard
+                icon={<ChartIcon className="h-5 w-5" />}
+                title="Payoff and breakevens"
+              >
+                Corners are evaluated exactly at every strike, so max profit,
+                max loss and both breakevens come from the arithmetic — not a
+                sampled line.
+              </FeatureCard>
+              <FeatureCard
+                icon={<SigmaIcon className="h-5 w-5" />}
+                title="Greeks per leg and net"
+              >
+                Delta, gamma, theta and vega for each leg, signed for sold
+                positions and scaled by lots and lot size, with a net row.
+              </FeatureCard>
+              <FeatureCard
+                icon={<ChatIcon className="h-5 w-5" />}
+                title="Plain-English explanation"
+              >
+                Send the saved strategy to the explainer and get the bet, the
+                worst case and how time and volatility change the result.
+              </FeatureCard>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="container hero-stats" aria-label="At a glance">
-        {stats.map((stat) => (
-          <div className="hero-stat" key={stat.label}>
-            <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
-          </div>
-        ))}
-      </section>
+        <section
+          id="how"
+          className="relative scroll-mt-24 pt-20 sm:pt-28"
+          aria-labelledby="how-heading"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+            <div className="rounded-[28px] border border-white/[0.14] bg-white/[0.06] p-6 shadow-glass backdrop-blur-[18px] sm:p-8 lg:p-10">
+              <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-optionlens-cyan">
+                    How it works
+                  </p>
+                  <h2
+                    id="how-heading"
+                    className="mt-3 text-[1.8rem] font-bold leading-tight tracking-[-0.03em] sm:text-[2.1rem]"
+                  >
+                    From chain to decision in three steps.
+                  </h2>
+                  <p className="mt-4 text-sm leading-6 text-optionlens-muted">
+                    Time is measured to 15:30 IST on expiry. Implied volatility
+                    is solved from each leg’s last price, and the same inputs
+                    drive both the expiry and today curves.
+                  </p>
+                </div>
 
-      <section id="features" className="container section">
-        <div className="section-head">
-          <span className="eyebrow">Inside OptionLens</span>
-          <h2>From a raw chain to a defensible risk view</h2>
-          <p className="lead">
-            Four steps, no spreadsheet gymnastics and no hand-waved numbers.
-          </p>
-        </div>
-        <div className="feature-grid">
-          {features.map((feature) => (
-            <article className="card feature-card" key={feature.index}>
-              <span className="feature-index">{feature.index}</span>
-              <h3>{feature.title}</h3>
-              <p className="muted small">{feature.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="how" className="container section">
-        <div className="section-head">
-          <span className="eyebrow">How it works</span>
-          <h2>The engine, in four moves</h2>
-          <p className="lead">
-            Time is measured to 15:30 IST on expiry. Everything else follows
-            from the arithmetic.
-          </p>
-        </div>
-        <div className="step-grid">
-          {steps.map((step, index) => (
-            <div className="step" key={step.title}>
-              <span className="feature-index">{index + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
+                <ol className="grid gap-3 sm:grid-cols-3">
+                  {steps.map((step, index) => (
+                    <li
+                      key={step.title}
+                      className="rounded-[18px] border border-white/[0.07] bg-[#0B1220]/30 p-4"
+                    >
+                      <span className="grid h-9 w-9 place-items-center rounded-full border border-optionlens-cyan/25 bg-optionlens-cyan/[0.08] font-mono text-xs font-semibold text-optionlens-cyan">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className="mt-4 text-sm font-semibold tracking-[-0.01em] text-optionlens-text">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-[13px] leading-5 text-optionlens-muted">
+                        {step.body}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
-          ))}
-        </div>
-
-        <div className="cta-band">
-          <div>
-            <h2>Try it with the sample chain</h2>
-            <p className="muted small">
-              Log in with the demo account, upload the CSV, and run a preset.
-            </p>
           </div>
-          <div className="actions">
-            <Link href="/login" className="btn btn-primary">
-              Open the demo
-            </Link>
-            <a
-              href="/sample-option-chain.csv"
-              className="btn btn-ghost"
-              download
-            >
-              Download CSV
-            </a>
-          </div>
-        </div>
+        </section>
 
-        <p className="muted small section-note">
-          Read the full write-up, including a hand-calculated bull call spread
-          and the engine tests, in the project README.
-        </p>
-      </section>
+        <section
+          className="relative pt-20 sm:pt-28"
+          aria-labelledby="cta-heading"
+        >
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+            <div className="relative overflow-hidden rounded-[28px] border border-white/[0.14] bg-white/[0.06] px-6 py-12 text-center shadow-glass backdrop-blur-[18px] sm:px-10 sm:py-16">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-28 left-1/2 h-64 w-[38rem] -translate-x-1/2 rounded-full bg-[#5B6CFF]/20 blur-[110px]"
+              />
+              <div className="relative">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-optionlens-cyan">
+                  Ready when you are
+                </p>
+                <h2
+                  id="cta-heading"
+                  className="mt-3 text-[2rem] font-bold tracking-[-0.035em] sm:text-[2.5rem]"
+                >
+                  Try it with the sample chain
+                </h2>
+                <p className="mx-auto mt-4 max-w-[520px] text-[15px] leading-7 text-optionlens-muted">
+                  Open the demo, upload the NIFTY snapshot and run an iron
+                  condor. The full payoff, Greeks and explanation are one click
+                  away.
+                </p>
+                <Link
+                  href="/login"
+                  className={`mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-[14px] bg-primary-button px-6 text-sm font-semibold text-white shadow-primary transition hover:brightness-110 ${focusRing}`}
+                >
+                  Open the demo
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+                <p className="mt-5 text-xs text-optionlens-muted">
+                  Demo login{' '}
+                  <span className="font-mono text-optionlens-text">
+                    demo@optionlens.app
+                  </span>{' '}
+                  /{' '}
+                  <span className="font-mono text-optionlens-text">
+                    demo1234
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <Footer />
+      </div>
     </div>
   );
 }

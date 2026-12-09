@@ -38,11 +38,19 @@ export default function TopBar() {
       <div className="container topbar-inner">
         <Link href="/" className="brand" aria-label="OptionLens home">
           <span className="brand-mark" aria-hidden="true">
-            OL
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 17.5 9 11l3.2 3.2L20 5.5" />
+              <path d="M4 20h16" opacity="0.45" strokeWidth={1.5} />
+            </svg>
           </span>
-          <span className="brand-text">
-            Option<span>Lens</span>
-          </span>
+          <span className="brand-text">OptionLens</span>
         </Link>
 
         <button

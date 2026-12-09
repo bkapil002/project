@@ -99,9 +99,12 @@ Legend: ✅ done and verified · ⬜ external step, needs your accounts.
   IP, running before the JWT guard. Stricter caps on login/signup (8–10/min),
   explain (6/min) and uploads (12/min), with `trust proxy` for Render —
   `apps/api/src/common/rate-limit/`.
-- ✅ UI/UX: responsive header with active navigation and a mobile menu, a
-  multi-column footer, a redesigned landing page, and two-column auth pages that
-  never pre-fill credentials — `apps/web/components/`, `apps/web/app/`.
+- ✅ UI/UX: Tailwind-powered glass landing page with an annotated iron-condor
+  payoff card, a reusable engine loading card and a results skeleton (real
+  `loading.tsx` plus `/loading/engine` and `/loading/results` previews),
+  responsive header/menu, multi-column footer, and auth pages that never
+  pre-fill credentials — `apps/web/components/`, `apps/web/app/`,
+  `apps/web/tailwind.config.ts`.
 - ✅ Engine is a pure TypeScript module with no DB or HTTP code —
   `packages/engine/`.
 - ✅ PostgreSQL (Prisma) for users, saved strategies and legs, with a committed
